@@ -1,15 +1,12 @@
 ---
 - name: Imposta vm.max_map_count (requisito OpenSearch)
-  ansible.builtin.copy:
-    dest: /etc/sysctl.d/99-opensearch.conf
-    content: "vm.max_map_count = 262144\n"
-    owner: root
-    group: root
-    mode: "0644"
-
-- name: Applica le impostazioni sysctl
-  ansible.builtin.command: sysctl --system
-  changed_when: false
+  ansible.posix.sysctl:
+    name: vm.max_map_count
+    value: "262144"
+    sysctl_file: /etc/sysctl.d/99-opensearch.conf
+    sysctl_set: true
+    state: present
+    reload: true
 
 - name: Installa Podman e podman-compose
   ansible.builtin.apt:
@@ -66,7 +63,7 @@
     dest: "{{ compose_dir }}/vault/config/vault.hcl"
     owner: root
     group: root
-    mode: "0640"
+    mode: "0644"
 
 - name: Installa il servizio systemd per i container platform
   ansible.builtin.template:

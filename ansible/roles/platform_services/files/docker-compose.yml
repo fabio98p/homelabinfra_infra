@@ -36,12 +36,15 @@ services:
   vault:
     image: docker.io/hashicorp/vault:${VAULT_VERSION}
     container_name: vault
+    # Avvia direttamente come utente vault (uid 100), saltando la fase root
+    # dell'entrypoint che tentava di fare chown sulla directory config.
+    user: "100:1000"
     cap_add:
       - IPC_LOCK
     environment:
       - VAULT_ADDR=http://0.0.0.0:8200
     volumes:
-      - ./vault/config:/vault/config
+      - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
       - ./vault/data:/vault/data
     ports:
       - "8200:8200"

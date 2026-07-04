@@ -31,8 +31,8 @@
   when: not ansible_check_mode
 
 - name: Imposta il timezone
-  ansible.builtin.command: timedatectl set-timezone {{ timezone }}
-  changed_when: false
+  community.general.timezone:
+    name: "{{ timezone }}"
 
 - name: Installa systemd-timesyncd per la sincronizzazione oraria
   ansible.builtin.apt:
