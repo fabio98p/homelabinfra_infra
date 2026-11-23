@@ -12,7 +12,6 @@ export TF_VAR_proxmox_api_token='terraform@pve!provider=74bfec2c-de26-4a64-8dd9-
 terraform init
 terraform plan
 terraform apply
-terraform apply -target='proxmox_virtual_environment_vm.vm["platform"]'
 
 
 ### ANSIBLE

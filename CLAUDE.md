@@ -11,11 +11,9 @@ Strumenti separati per fase del ciclo di vita:
 
 Terraform -> crea le VM (provisioning). Solo questo, niente OS/k8s/app.
 Ansible -> configura l'OS, fa il bootstrap del cluster k3s, installa gli agent.
-ArgoCD -> distribuisce gli applicativi nel cluster (repo gitops).
-Vault -> gestisce i secret a runtime.
 
 Confine da rispettare: Terraform produce le macchine e ne comunica gli IP; tutto
-il resto e' di Ansible/ArgoCD. Non duplicare responsabilita'.
+il resto e' di Ansible. Non duplicare responsabilita'.
 Ambiente
 
 Terraform eseguito da una VM di supporto CachyOS (con Ansible + Terraform).
@@ -54,8 +52,8 @@ terraform.tfvars.example -> modello dei valori; copiare in terraform.tfvars.
 .gitignore     -> ignora stato e tfvars; il lock file VA committato.
 
 Risorse da creare
-VMn.RAMvCPUDiscoRuoloplatform1~2,5 GB2~40 GBOpenSearch + Dashboards + Vaultk3s-1/2/33~4 GB2~40 GBcluster k3s: app, db, Longhorn, ArgoCD…
-RAM totale ~14,5 GB: si sta nel budget ma e' al limite -> non aggiungere VM senza
+k3s-1/2/3: 3 VM, ~4 GB RAM, 2 vCPU, ~40 GB disco. Cluster k3s: app, db, Longhorn.
+RAM totale ~12 GB: si sta nel budget -> non aggiungere VM senza
 ricontrollare. vCPU e dimensioni disco erano "raccomandazioni da confermare".
 Convenzioni / regole operative
 
@@ -78,5 +76,5 @@ Stato attuale / prossimi passi
  Dopo le VM: passare alla parte Ansible (stessa repo, cartella separata).
 
 Cosa NON e' di questo task
-Configurazione OS, install k3s/agent (Ansible). Deploy applicativi/cluster (ArgoCD,
-repo gitops). Le repo gitops/frontend/backend/docs non riguardano Terraform.
+Configurazione OS, install k3s/agent (Ansible). Deploy applicativi nel cluster.
+Le repo gitops/frontend/backend non riguardano Terraform.

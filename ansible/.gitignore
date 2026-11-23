@@ -1,6 +1,3 @@
-# Secret di Vault inizializzato (salvato localmente, MAI su git)
-vault_init_output.json
-
 # File con la password di ansible-vault (se mai aggiunto)
 .vault_password_file
 

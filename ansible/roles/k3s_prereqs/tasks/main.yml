@@ -1,7 +1,7 @@
 ---
 # Prerequisiti di sistema operativo per Longhorn (storage distribuito).
-# Longhorn stesso viene installato da ArgoCD, ma questi pacchetti
-# devono essere presenti sui nodi prima che Longhorn parta.
+# Longhorn itself is not installed here, but these packages
+# must be present on the nodes before it starts.
 
 - name: Installa open-iscsi e nfs-common (richiesti da Longhorn)
   ansible.builtin.apt:
