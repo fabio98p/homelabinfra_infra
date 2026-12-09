@@ -136,6 +136,7 @@ terraform plan
 Create the VMs.
 
 ```bash
+export TF_VAR_proxmox_api_token='terraform@pve!provider=cb525748-0240-4a2c-a4e4-7427c3c93c86'
 terraform apply
 ```
 
@@ -149,6 +150,7 @@ Connect to a VM. Replace `<VM_IP>` with its address.
 
 ```bash
 ssh -i ~/.ssh/homelab debian@<VM_IP>
+ssh -i ~/.ssh/homelab debian@192.168.122.131
 ```
 
 ## Delete the VMs
