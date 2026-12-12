@@ -18,3 +18,6 @@ sed -i 's/127.0.0.1/192.168.122.131/' ~/.kube/config
 chmod 600 ~/.kube/config
 
 kubectl get nodes
+
+❯ kubectl expose deployment first-app --type=LoadBalancer --port=8080 
+❯ kubectl scale deployment/first-app --replicas=6
