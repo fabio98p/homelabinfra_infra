@@ -21,7 +21,9 @@ kubectl delete service first-app
 kubectl delete deployment first-app
 
 #apply files
-❯ kubectl apply -f=deployment.yml -f=service.yml
+kubectl apply -f=deployment.yml -f=service.yml
+kubectl apply -f=master-deployment.yml
 
 #delete file
 kubectl delete -f=deployment.yml -f=service.yml
+kubectl delete -f=master-deployment.yml

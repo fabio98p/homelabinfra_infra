@@ -7,6 +7,8 @@ spec:
   selector:
     matchLabels:
       app: second-app
+    # matchExpressions:
+    #   - {key: app, operator: In, values: [second-app,first-app]} 
   template: 
     # pod template
     metadata:
@@ -17,4 +19,11 @@ spec:
       containers:
         - name: second-node
           image: fabio98p/k8s-app:2
+          imagePullPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSecond: 10
+            initialDelaySecond: 5
       
