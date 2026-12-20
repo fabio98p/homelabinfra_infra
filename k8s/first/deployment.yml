@@ -20,10 +20,10 @@ spec:
         - name: second-node
           image: fabio98p/k8s-app:2
           imagePullPolicy: Always
-          livenessProbe:
-            httpGet:
-              path: /
-              port: 8080
-            periodSecond: 10
-            initialDelaySecond: 5
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: 8080
+          #   periodSecond: 10
+          #   initialDelaySecond: 5
       

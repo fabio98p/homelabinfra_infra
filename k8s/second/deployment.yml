@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: story-deplohyment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: story
+  template:
+    spec:
+      metadata:
+        labels:
+          app: story
+      containers:
+        - name: story 
+          image: fabio98p/k8s-app:5
+      
