@@ -9,3 +9,4 @@
 # - include_playbook: playbooks/10_install_k3s.yml
 # - include_playbook: playbooks/15_install_argocd.yml
 # - include_playbook: playbooks/15_apply_conf_argocd.yml
+

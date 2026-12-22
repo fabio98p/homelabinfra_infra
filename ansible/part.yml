@@ -1,0 +1,2 @@
+---
+- import_playbook: playbooks/05_update_vm_package.yml

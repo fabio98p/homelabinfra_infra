@@ -17,7 +17,7 @@
       - lsb-release
       - qemu-guest-agent
       - vim
-      - htop
+      - btop
       - less
     state: present
 
