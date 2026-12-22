@@ -1,0 +1,6 @@
+---
+- name: Apply configuration of ArgoCD
+  hosts: all
+  become: true
+  roles:
+    - conf_argocd

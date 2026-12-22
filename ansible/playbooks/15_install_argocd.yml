@@ -1,0 +1,6 @@
+---
+- name: Installation ArgoCD packages
+  hosts: all
+  become: true
+  roles:
+    - install_argocd

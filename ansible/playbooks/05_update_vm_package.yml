@@ -1,0 +1,6 @@
+---
+- name: Update debian packages 
+  hosts: all
+  become: true
+  roles:
+    - apt_update

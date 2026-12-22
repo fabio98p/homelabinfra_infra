@@ -20,4 +20,5 @@ cd ../..
 ```
 cd homelabinfra_infra/ansible
 ansible-playbook 
+cd ../../
 ```
