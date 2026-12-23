@@ -1,8 +1,0 @@
----
-# Playbook master: esegue tutti gli step nell'ordine corretto.
-# Lancia con: ansible-playbook site.yml
-# Per un dry-run prima dell'apply: ansible-playbook site.yml --check
-# Se hai variabili cifrate con ansible-vault: ansible-playbook site.yml --ask-vault-pass
-
-- include_playbook: playbooks/01_common.yml
-- include_playbook: playbooks/03_k3s.yml

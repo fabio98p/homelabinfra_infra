@@ -1,0 +1,12 @@
+---
+# Runs all the steps in order.
+# Usage: ansible-playbook all.yml
+- name: Setup homelab
+  hosts: all
+  become: true
+  roles:
+    - 01_setup_terraform_vm
+    - 05_update_vm_package
+    - 10_install_k3s
+    - 15_install_argocd
+    - 20_apply_conf_argocd

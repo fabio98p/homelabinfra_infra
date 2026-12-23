@@ -1,6 +1,0 @@
----
-- name: Setup Terraform VMs
-  hosts: all
-  become: true
-  roles:
-    - terraform

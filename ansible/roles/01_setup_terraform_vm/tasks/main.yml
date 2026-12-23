@@ -1,0 +1,6 @@
+---
+# test for create vm with terraform.
+- name: Run a command locally
+  ansible.builtin.shell: touch this_is_a_dick.txr
+  delegate_to: localhost
+  become: false

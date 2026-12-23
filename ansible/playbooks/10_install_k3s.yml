@@ -1,6 +1,0 @@
----
-- name: Installation Kuberneties (k3s)
-  hosts: all
-  become: true
-  roles:
-    - install_k3s
