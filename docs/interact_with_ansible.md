@@ -1,27 +1,45 @@
-# install  all
+# Interact with Ansible
 
-## k3s
+return to the main Readme.md [here](../README.md)
+
+## Install Ansible (Arch Linux/debian). TODO: check the comand
+
+```bash
+# arch
+sudo pacman -S ansible
+# debian
+sudo apt-get install ansible
+```
+
+## ansible run Playbook 
+```bash
+cd homelabinfra_infra/ansible
+ansible-playbook -i inventory/hosts.yml part.yml
+cd ../../
+```
+
+## manual installation of the packages and configuration
+
+
+### k3s
 ```
 curl -sfL https://get.k3s.io | sh -s - --write-kubeconfig-mode 644 --tls-san 192.168.122.131
 kubectl get po -A --server=https://192.168.122.131:6443
 
 kubectl get pods --server=https://192.168.122.131:6443
 ```
-## argocd
+### argocd
 ```
 kubectl create namespace argocd
 kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
 
-## apply conf argocd
+### apply conf argocd
 ```
-
-
 kubectl apply -f application.yaml
 ```
 
-
-# local to cluster
+### local to cluster
 setup
 ```
 ssh-keygen -R 192.168.122.131
